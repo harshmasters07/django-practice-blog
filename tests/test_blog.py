@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 import pytest
+from django.contrib.staticfiles import finders
 from django.db import IntegrityError
 from django.urls import reverse
 from django.utils import timezone
@@ -28,6 +29,11 @@ def test_home_page_works_without_posts(client):
     assert "No posts yet" in response.text
 
 
+def test_pages_have_a_style_sheet(client):
+    assert "/static/blog/style.css" in client.get("/").text
+    assert finders.find("blog/style.css")
+
+
 def test_home_lists_newest_post_first(client):
     make_post("Old", days_ago=5)
     make_post("New", days_ago=1)
@@ -36,10 +42,12 @@ def test_home_lists_newest_post_first(client):
 
 def test_home_links_to_a_page_with_the_whole_post(client):
     post = make_post("Hello world", days_ago=1)
-    assert f'<a href="{post.get_absolute_url()}">Hello world</a>' in client.get("/").text
+    home = client.get("/").text
+    assert f'<a href="{post.get_absolute_url()}">Hello world</a>' in home
+    assert "Text of Hello world" in home
     page = client.get(post.get_absolute_url()).text
     assert "<h1>Hello world</h1>" in page
-    assert "Text of Hello world" in page
+    assert "<p>Text of Hello world</p>" in page
 
 
 def test_post_appears_when_its_time_has_come(client):

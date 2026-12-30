@@ -1,4 +1,4 @@
-"""Settings for local use. Set DJANGO_SECRET_KEY and DJANGO_DEBUG=0 to run it anywhere else."""
+"""Settings for local use. Anywhere else, set DJANGO_SECRET_KEY, DJANGO_DEBUG=0 and DJANGO_ALLOWED_HOSTS."""
 
 import os
 from pathlib import Path
@@ -13,7 +13,9 @@ if not SECRET_KEY:
     if not DEBUG:
         raise ImproperlyConfigured("Set DJANGO_SECRET_KEY when DJANGO_DEBUG is 0.")
     SECRET_KEY = "for-local-use-only"
-ALLOWED_HOSTS = [host for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if host]
+ALLOWED_HOSTS = [
+    host.strip() for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if host.strip()
+]
 
 INSTALLED_APPS = [
     "blog",

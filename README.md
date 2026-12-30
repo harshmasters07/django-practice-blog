@@ -20,7 +20,7 @@ This repository started in June 2020 as a place to practise Git, with a Django s
 | Names | A project called `june` in a repository called `testing` | `config` for settings, `blog` for the app |
 | Secret key | Written in the code | Read from the environment |
 | Generated files | `.pyc` files and an empty database in Git | Ignored |
-| Tests | None | 17, run on every push |
+| Tests | None | 19, run on every push |
 
 ## Run it
 
