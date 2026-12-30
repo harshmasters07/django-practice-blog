@@ -1,0 +1,10 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ post.title }} | Practice blog{% endblock %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+<time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j F Y" }}</time>
+{{ post.body|linebreaks }}
+<p><a href="{% url 'blog:home' %}">All posts</a></p>
+{% endblock %}
