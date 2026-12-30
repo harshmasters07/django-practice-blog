@@ -17,17 +17,17 @@ This repository started in June 2020 as a place to practise Git, with a Django s
 |---|---|---|
 | Home page | Crashed with error 500: the blog app was not switched on, and the page looked for its template in the wrong folder | Lists the published posts |
 | Posts | None | Drafts, scheduled posts, a page for each post |
-| Names | A project called `june` in a repository called `testing` | `config` for settings, `blog` for the app |
-| Secret key | Written in the code | Read from the environment |
+| Names | A project called `june` in a repository called `testing` | The settings are in `config`, and the repository says what it is |
+| Secret key | Written in the code | Read from the environment, with a throwaway key for local use |
 | Generated files | `.pyc` files and an empty database in Git | Ignored |
 | Tests | None | 19, run on every push |
 
 ## Run it
 
-You need Python 3.12 or newer.
+You need Python 3.10 or newer.
 
 ```bash
-python -m venv .venv
+python -m venv .venv            # python3 on macOS and Linux
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # macOS and Linux
 pip install -r requirements-dev.txt
@@ -37,6 +37,8 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
+If PowerShell says that running scripts is disabled, first run `Set-ExecutionPolicy -Scope Process RemoteSigned`.
+
 The blog is at http://127.0.0.1:8000 and the admin at http://127.0.0.1:8000/admin/.
 
 ## Test it
@@ -45,8 +47,8 @@ The blog is at http://127.0.0.1:8000 and the admin at http://127.0.0.1:8000/admi
 pytest
 ```
 
-The tests cover what a reader must never see (drafts, scheduled posts, HTML hidden in a post) and what a writer relies on: a post saved in the admin appears on the blog.
+The tests check that readers never see drafts or scheduled posts, that HTML in a post is shown as text and never runs, and that a post published in the admin appears on the blog.
 
 ## Limits
 
-This is a practice project and has not been deployed. On a real server you would set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0` and `DJANGO_ALLOWED_HOSTS`. You would also have to add two things that are missing here: something that serves the style sheets, and HTTPS.
+This is a practice project and has not been deployed. On a real server you would set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0` and `DJANGO_ALLOWED_HOSTS`. You would also have to add three things that are missing here: a web server made for production, something that serves the style sheets, and HTTPS.
